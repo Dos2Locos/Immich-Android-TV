@@ -30,7 +30,7 @@ This is a wire-contract migration, not new feature work: the app must keep worki
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: DTO nullability audit and fixes for Album/Asset/SearchResponse against v3 shapes
+- [x] 01-01: DTO nullability audit and fixes for Album/Asset/SearchResponse against v3 shapes
 - [ ] 01-02: Error parser tolerance for v3 `{message, errors}` shape and string/array `message` variance
 
 ### Phase 2: Search Visibility Correctness
