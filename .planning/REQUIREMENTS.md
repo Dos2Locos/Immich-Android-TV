@@ -9,8 +9,8 @@ Scope note: research (`.planning/research/SUMMARY.md`) found the original `to3.m
 
 ### DTO & Error Foundation
 
-- [ ] **DTO-01**: App does not crash when `AlbumResponseDto` no longer includes `owner`/`ownerId` (replaced by `albumUsers`) on a v3 server
-- [ ] **DTO-02**: `Asset`/`Album`/`SearchResponse` parsing tolerates the v3 response shape without throwing (defensive nullability audit on any fields the app actually reads)
+- [x] **DTO-01**: App does not crash when `AlbumResponseDto` no longer includes `owner`/`ownerId` (replaced by `albumUsers`) on a v3 server
+- [x] **DTO-02**: `Asset`/`Album`/`SearchResponse` parsing tolerates the v3 response shape without throwing (defensive nullability audit on any fields the app actually reads)
 - [ ] **ERR-01**: Existing error handling (403 "required permission" detection, generic error toast) continues to work against Immich v3's `{message, errors}` error shape without regressing current behavior
 - [ ] **ERR-02**: Error parser never throws while parsing an error response, even when `message` is a string in one case and an array in another (NestJS/Zod-style variance)
 
@@ -57,8 +57,8 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DTO-01 | Phase 1 | Pending |
-| DTO-02 | Phase 1 | Pending |
+| DTO-01 | Phase 1 | Complete |
+| DTO-02 | Phase 1 | Complete |
 | ERR-01 | Phase 1 | Pending |
 | ERR-02 | Phase 1 | Pending |
 | VIS-01 | Phase 2 | Pending |
