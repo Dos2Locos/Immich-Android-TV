@@ -16,8 +16,8 @@ Scope note: research (`.planning/research/SUMMARY.md`) found the original `to3.m
 
 ### Search Visibility
 
-- [ ] **VIS-01**: Recent, random, seasonal, and similar-time-period views return only non-archived/non-trashed assets, matching pre-v3 default behavior (explicit `visibility` param sent, not relying on server default)
-- [ ] **VIS-02**: Album-scoped searches (`albumIds` present) still return all assets that belong to the album, including any that are archived within that album (the `visibility` fix must not accidentally exclude in-album assets)
+- [x] **VIS-01**: Recent, random, seasonal, and similar-time-period views return only non-archived/non-trashed assets, matching pre-v3 default behavior (explicit `visibility` param sent, not relying on server default)
+- [x] **VIS-02**: Album-scoped searches (`albumIds` present) still return all assets that belong to the album, including any that are archived within that album (the `visibility` fix must not accidentally exclude in-album assets)
 
 ### Album Listing
 
@@ -61,8 +61,8 @@ Deferred to future release. Tracked but not in current roadmap.
 | DTO-02 | Phase 1 | Complete |
 | ERR-01 | Phase 1 | Complete |
 | ERR-02 | Phase 1 | Complete |
-| VIS-01 | Phase 2 | Pending |
-| VIS-02 | Phase 2 | Pending |
+| VIS-01 | Phase 2 | Complete |
+| VIS-02 | Phase 2 | Complete |
 | ALB-01 | Phase 3 | Pending |
 | SCR-01 | Phase 4 | Pending |
 | SCR-02 | Phase 4 | Pending |

@@ -6,15 +6,15 @@ current_phase: 1
 current_phase_name: DTO Tolerance & Error-Handling Foundation
 status: planning
 stopped_at: Phase 2 context gathered
-last_updated: "2026-07-03T21:51:50.889Z"
+last_updated: "2026-07-04T08:19:13.381Z"
 last_activity: 2026-07-03
 last_activity_desc: Phase 1 complete
 progress:
   total_phases: 4
-  completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
-  percent: 25
+  completed_phases: 2
+  total_plans: 3
+  completed_plans: 3
+  percent: 50
 ---
 
 # Project State
@@ -55,6 +55,7 @@ Progress: [██░░░░░░░░] 25% (1/4 phases complete)
 - Trend: -
 
 *Updated after each plan completion*
+| Phase 02 P01 | 5min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,8 @@ Recent decisions affecting current work:
 - [Phase 01-02]: Kept existing 403 'required permission: all' substring heuristic as first-line check; structured ImmichErrorResponse parsing is additive fallback/enrichment only, per CONTEXT.md's lowest-regression-risk decision
 - [Phase 01-02]: Left the generic (non-403) else branch's message text unchanged in ApiUtil.executeAPICall; only X-Correlation-ID logging applies universally across all branches
 - [Phase 01-02]: Fixed a real, independently-reachable dormant bug — `res.errorBody()?.string()` was called twice in the 403 branch, causing `IllegalStateException: closed` on any 403 body not containing "required permission: all"; fixed by reading into a single local val, covered by a Mockito-based runtime regression test (ApiUtilTest) added per plan-checker recommendation
+- [Phase 02-01]: visibility computation extracted into internal fun buildListAssetsSearchRequest for unit-testability (no Retrofit seam exists)
+- [Phase 02-01]: listAssetsFromAlbum left unmodified; confirmed correct via dedicated unit test rather than inspection alone
 
 ### Pending Todos
 
@@ -79,6 +82,7 @@ None yet.
 ### Blockers/Concerns
 
 - Phase 2 needs live v3-server verification of album-scoped search visibility behavior (does `visibility="timeline"` alongside `albumIds` incorrectly exclude archived-but-in-album assets?) — flagged unresolved by research, must be tested manually during planning/execution.
+- Phase 2 UAT needs live Immich v3 server to verify VIS-02 archived-in-album preservation and POST /search/random visibility-schema parity across Recent/Random/Seasonal/People views (deferred, non-blocking per 02-CONTEXT.md)
 
 ## Deferred Items
 
@@ -90,6 +94,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-03T21:51:50.882Z
+Last session: 2026-07-04T08:18:17.537Z
 Stopped at: Phase 2 context gathered
 Resume file: .planning/phases/02-search-visibility-correctness/02-CONTEXT.md
