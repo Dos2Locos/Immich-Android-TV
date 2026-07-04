@@ -265,8 +265,8 @@ val searchResponse = search(SearchRequest(page = currentPage, size = 100, albumI
 
 **What goes wrong:** STACK.md's OpenAPI verification explicitly confirmed the `visibility` field exists on `MetadataSearchDto` (used by `POST /search/metadata`) but did not separately confirm the same field exists (and behaves identically) on whatever DTO backs `POST /search/random`. If the random-assets endpoint's schema silently ignores unrecognized fields (common REST server behavior) or requires a different field name, sending `visibility` there could be a no-op — meaning the "random" screen's VIS-01 fix could be incomplete even though the Kotlin code compiles and the field is sent.
 **Why it happens:** Prior research (STACK.md) focused on `search/metadata`'s schema in depth since that was the primary endpoint researched; `search/random` was not independently spec-verified for this specific field in this research pass.
-**How to avoid:** Flag as an open assumption (see below) and fold into the same manual live-server verification pass already planned for VIS-02 — specifically also test the "random photos" screen with an archived test asset, not just "recent"/"album".
-**Warning signs:** During manual verification, if an archived test photo appears in "random" but correctly stays hidden in "recent", that's this exact gap surfacing.
+**How to avoid:** Flag as an open assumption (see below) and fold into the same manual live-server verification pass already planned for VIS-02 — specifically also test Recent, Random (and/or screensaver), Seasonal/similar, and People views individually with an archived test asset, not just "album". Note: `recentAssets`, `similarAssets`, and person-filtered browsing in `ApiClient.kt` all call `listAssets(..., random = true, ...)`, so this pitfall affects 4 of the 5 relevant views (everything except plain "all assets"), not just the literal "Random" screen.
+**Warning signs:** During manual verification, if an archived test photo appears in Recent/Random/Seasonal/People but correctly stays hidden in a plain "all assets" browse, that's this exact gap surfacing.
 
 ## Code Examples
 
@@ -345,7 +345,7 @@ Place this at `app/src/test/java/nl/giejay/android/tv/immich/api/SearchRequestVi
 2. **Does the random-assets endpoint (`POST /search/random`) honor `visibility` the same way as `search/metadata`?**
    - What we know: Both endpoints receive the exact same `SearchRequest` Kotlin object (same fields serialize identically to both request bodies) — confirmed via `ApiService.kt`'s method signatures (`@Body searchRequest: SearchRequest` on both `listAssets` and `randomAssets`).
    - What's unclear: Whether Immich's server-side `RandomSearchDto` (or equivalent) schema declares/honors a `visibility` field identically to `MetadataSearchDto` — not independently spec-verified in prior research passes.
-   - Recommendation: Extend the manual verification pass to also check the "random photos" screen specifically (not just "recent"), using the same archived test asset.
+   - Recommendation: Extend the manual verification pass to check Recent, Random (and/or screensaver), Seasonal/similar, and People views individually — all four route through `service.randomAssets` via `ApiClient.listAssets(..., random = true, ...)` and share this identical unverified risk — using the same archived test asset each time.
 
 ## Environment Availability
 
