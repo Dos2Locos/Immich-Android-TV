@@ -91,7 +91,7 @@ Plans:
 
 Plans:
 
-- [ ] 04-01: Manual regression pass on screensaver + album detail pagination against live v3 server; add distinguishable error logging to `getOrElse` fallback paths
+- [x] 04-01: Manual regression pass on screensaver + album detail pagination against live v3 server; add distinguishable error logging to `getOrElse` fallback paths
 
 ## Progress
 
