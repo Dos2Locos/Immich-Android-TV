@@ -12,7 +12,7 @@ This is a wire-contract migration, not new feature work: the app must keep worki
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
 - [x] **Phase 1: DTO Tolerance & Error-Handling Foundation** - App parses v3 Album/Asset/SearchResponse/error shapes without crashing or regressing existing error UX
-- [ ] **Phase 2: Search Visibility Correctness** - Recent/random/seasonal/album views return the same visibility scope as before v3, with no silent leaks of archived/trashed content
+- [x] **Phase 2: Search Visibility Correctness** - Recent/random/seasonal/album views return the same visibility scope as before v3, with no silent leaks of archived/trashed content (completed 2026-07-04)
 - [ ] **Phase 3: Album Listing Params** - `GET /albums` continues to return the same owned+shared set on v3
 - [ ] **Phase 4: Screensaver/Slideshow Regression Verification & Cleanup** - Screensaver and album slideshow are confirmed working and resilient against a live v3 server
 
@@ -34,6 +34,7 @@ This is a wire-contract migration, not new feature work: the app must keep worki
 **Plans**: 2/2 plans executed
 
 Plans:
+
 - [x] 01-01: DTO nullability audit and fixes for Album/Asset/SearchResponse against v3 shapes
 - [x] 01-02: Error parser tolerance for v3 `{message, errors}` shape and string/array `message` variance
 
@@ -49,11 +50,13 @@ Plans:
   2. Random, seasonal, and similar-time-period views likewise exclude archived/trashed test assets
   3. An album-scoped search for an album containing an archived test asset still returns that asset
 
-**Plans**: 1 plan
+**Plans**: 1/1 plans complete
 
 Plans:
 
-- [ ] 02-01: Add explicit `visibility` param to SearchRequest, thread through recent/random/seasonal/similar/people call sites, verify album-scoped search is unaffected
+- [x] 02-01-PLAN.md
+
+- [x] 02-01: Add explicit `visibility` param to SearchRequest, thread through recent/random/seasonal/similar/people call sites, verify album-scoped search is unaffected
 
 ### Phase 3: Album Listing Params
 
@@ -98,7 +101,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. DTO Tolerance & Error-Handling Foundation | 2/2 | Complete | 2026-07-03 |
-| 2. Search Visibility Correctness | 0/1 | Not started | - |
+| 2. Search Visibility Correctness | 1/1 | Complete   | 2026-07-04 |
 | 3. Album Listing Params | 0/1 | Not started | - |
 | 4. Screensaver/Slideshow Regression Verification & Cleanup | 0/1 | Not started | - |
 </content>
