@@ -25,8 +25,8 @@ Scope note: research (`.planning/research/SUMMARY.md`) found the original `to3.m
 
 ### Screensaver & Slideshow Resilience
 
-- [ ] **SCR-01**: Screensaver and album detail/slideshow load and paginate correctly against a v3 server with a large album (verification of existing pagination architecture, not new pagination code)
-- [ ] **SCR-02**: Screensaver distinguishes a real API failure from "no more pages" in its `getOrElse { emptyList() }` fallback path, at minimum via logging, so a v3 breakage doesn't silently look like a normally-empty album
+- [x] **SCR-01**: Screensaver and album detail/slideshow load and paginate correctly against a v3 server with a large album (verification of existing pagination architecture, not new pagination code)
+- [x] **SCR-02**: Screensaver distinguishes a real API failure from "no more pages" in its `getOrElse { emptyList() }` fallback path, at minimum via logging, so a v3 breakage doesn't silently look like a normally-empty album
 
 ## v2 Requirements
 
@@ -64,8 +64,8 @@ Deferred to future release. Tracked but not in current roadmap.
 | VIS-01 | Phase 2 | Complete |
 | VIS-02 | Phase 2 | Complete |
 | ALB-01 | Phase 3 | Complete |
-| SCR-01 | Phase 4 | Pending |
-| SCR-02 | Phase 4 | Pending |
+| SCR-01 | Phase 4 | Complete |
+| SCR-02 | Phase 4 | Complete |
 
 **Coverage:**
 
