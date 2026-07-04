@@ -13,8 +13,8 @@ This is a wire-contract migration, not new feature work: the app must keep worki
 
 - [x] **Phase 1: DTO Tolerance & Error-Handling Foundation** - App parses v3 Album/Asset/SearchResponse/error shapes without crashing or regressing existing error UX
 - [x] **Phase 2: Search Visibility Correctness** - Recent/random/seasonal/album views return the same visibility scope as before v3, with no silent leaks of archived/trashed content (completed 2026-07-04)
-- [ ] **Phase 3: Album Listing Params** - `GET /albums` continues to return the same owned+shared set on v3
-- [ ] **Phase 4: Screensaver/Slideshow Regression Verification & Cleanup** - Screensaver and album slideshow are confirmed working and resilient against a live v3 server
+- [x] **Phase 3: Album Listing Params** - `GET /albums` continues to return the same owned+shared set on v3 (completed 2026-07-04)
+- [x] **Phase 4: Screensaver/Slideshow Regression Verification & Cleanup** - Screensaver and album slideshow are confirmed working and resilient against a live v3 server (completed 2026-07-04)
 
 ## Phase Details
 
@@ -102,6 +102,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. DTO Tolerance & Error-Handling Foundation | 2/2 | Complete | 2026-07-03 |
 | 2. Search Visibility Correctness | 1/1 | Complete   | 2026-07-04 |
-| 3. Album Listing Params | 0/1 | Not started | - |
-| 4. Screensaver/Slideshow Regression Verification & Cleanup | 0/1 | Not started | - |
+| 3. Album Listing Params | 1/1 | Complete | 2026-07-04 |
+| 4. Screensaver/Slideshow Regression Verification & Cleanup | 1/1 | Complete | 2026-07-04 |
 </content>
