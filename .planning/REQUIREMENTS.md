@@ -21,7 +21,7 @@ Scope note: research (`.planning/research/SUMMARY.md`) found the original `to3.m
 
 ### Album Listing
 
-- [ ] **ALB-01**: `GET /albums` continues to return the same combined owned+shared album set as before v3, verified against a live v3 server (add `isShared`/`isOwned` params only if omitting them changes results)
+- [x] **ALB-01**: `GET /albums` continues to return the same combined owned+shared album set as before v3, verified against a live v3 server (add `isShared`/`isOwned` params only if omitting them changes results)
 
 ### Screensaver & Slideshow Resilience
 
@@ -63,7 +63,7 @@ Deferred to future release. Tracked but not in current roadmap.
 | ERR-02 | Phase 1 | Complete |
 | VIS-01 | Phase 2 | Complete |
 | VIS-02 | Phase 2 | Complete |
-| ALB-01 | Phase 3 | Pending |
+| ALB-01 | Phase 3 | Complete |
 | SCR-01 | Phase 4 | Pending |
 | SCR-02 | Phase 4 | Pending |
 

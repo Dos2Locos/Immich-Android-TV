@@ -73,7 +73,7 @@ Plans:
 
 Plans:
 
-- [ ] 03-01: Verify `GET /albums` behavior on v3, add `isShared`/`isOwned` params only if needed
+- [x] 03-01: Verify `GET /albums` behavior on v3, add `isShared`/`isOwned` params only if needed
 
 ### Phase 4: Screensaver/Slideshow Regression Verification & Cleanup
 
